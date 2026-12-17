@@ -10,6 +10,14 @@ class Song:
         self.artist = artist
         self.genre = genre
 
+
+        Song.add_song_to_count()
+        Song.add_to_genres(genre)
+        Song.add_to_artists(artist)
+        Song.add_to_genre_count(genre)
+        Song.add_to_artists_count(artist)
+
+
         Song.count += 1
 
         if artist not in Song.artists:
@@ -17,7 +25,7 @@ class Song:
         if genre not in Song.genres:
             Song.genres.append(genre)
 
-        # Counts per genre and per artist
+        
         Song.genre_count[genre] = Song.genre_count.get(genre, 0) + 1
         Song.artists_count[artist] = Song.artists_count.get(artist, 0) + 1
 
